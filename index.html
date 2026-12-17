@@ -1,2 +1,1797 @@
-[InternetShortcut]
-URL=file:///C:/Users/User/AppData/Local/Temp/MicrosoftEdgeDownloads/933fd9c6-fce0-4e92-b673-b2330ec439bb/ibdp.html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBDP 화학 인증 인터뷰 마스터 | IBDP Chemistry Authorization Prep</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ib: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              600: '#2563eb',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            chem: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(30, 58, 138, 0.25);
+    }
+    .pulse-ring {
+      animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-start gap-3">
+        <div class="p-2.5 rounded-xl bg-amber-100 text-amber-700 shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirm-modal-title" class="text-lg font-bold text-slate-900">확인</h3>
+          <p id="confirm-modal-msg" class="text-sm text-slate-600 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button id="confirm-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">취소</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- School & D-Day Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-ib-800"></i>
+          학교 정보 및 인터뷰 일정 설정
+        </h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">학교명 (School Name)</label>
+          <input id="input-school-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 focus:border-ib-600 outline-none" placeholder="예: 봉황고등학교" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">인증 방문 시작일 (Verification Visit Date)</label>
+          <input id="input-interview-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 focus:border-ib-600 outline-none" />
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">닫기</button>
+        <button onclick="saveSettings()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-ib-800 hover:bg-ib-900 transition">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header & Progress Dashboard -->
+  <header class="bg-gradient-to-br from-ib-900 via-ib-800 to-slate-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <!-- Top Row: Brand & Actions -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-chem-500/20 border border-chem-500/40 flex items-center justify-center shrink-0">
+            <i data-lucide="flask-conical" class="w-7 h-7 text-chem-100"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-chem-500/20 text-chem-100 border border-chem-500/30">
+                IB World School Authorization
+              </span>
+              <span id="header-school-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/20">
+                <i data-lucide="school" class="w-3.5 h-3.5"></i>
+                <span id="display-school-name">봉황고등학교</span>
+              </span>
+              <span id="header-dday-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-900">
+                D-Day 설정
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
+              IBDP 화학 인증 인터뷰 마스터
+            </h1>
+            <p class="text-xs sm:text-sm text-indigo-200">
+              IBDP Chemistry Verification Visit Prep · 2025 신가이드 & 학교 IB 정책 통합 대비
+            </p>
+          </div>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+            <i data-lucide="calendar-cog" class="w-4 h-4"></i>
+            학교/일정 설정
+          </button>
+          <button onclick="exportData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            백업(JSON)
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            불러오기
+            <input id="import-file-input" type="file" accept=".json" class="hidden" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Progress Dashboard Strip -->
+      <div class="mt-5 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-indigo-100">전체 인터뷰 대비 진행률</span>
+            <span id="progress-percent" class="text-sm font-extrabold text-chem-100">0%</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="flex items-center gap-1 text-indigo-100">
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+              전체 <strong id="stat-total" class="text-white">0</strong>
+            </span>
+            <span class="flex items-center gap-1 text-emerald-200">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              자신 있음 <strong id="stat-mastered" class="text-white">0</strong>
+            </span>
+            <span class="flex items-center gap-1 text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              보완 필요 <strong id="stat-review" class="text-white">0</strong>
+            </span>
+            <span class="flex items-center gap-1 text-sky-200">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              스크립트 작성 <strong id="stat-scripted" class="text-white">0</strong>
+            </span>
+            <span class="flex items-center gap-1 text-rose-200">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5 text-rose-300"></i>
+              북마크 <strong id="stat-bookmarked" class="text-white">0</strong>
+            </span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900/40 rounded-full overflow-hidden flex">
+          <div id="bar-mastered" class="h-full bg-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          <div id="bar-review" class="h-full bg-amber-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <div class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button id="tab-btn-study" onclick="switchTab('study')" class="tab-active flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          학습 & 스크립트 작성
+        </button>
+        <button id="tab-btn-mock" onclick="switchTab('mock')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          실전 모의 인터뷰
+        </button>
+        <button id="tab-btn-custom" onclick="switchTab('custom')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap transition">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          예상 질문 추가 & 정책 메모
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: STUDY & SCRIPT BUILDER ==================== -->
+    <section id="view-study" class="space-y-5">
+      <!-- Filter & Control Panel -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row gap-3">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="filter-search" type="text" oninput="renderStudyList()" placeholder="질문, IB 용어, 내 스크립트 키워드 검색 (예: IA, NOS, 영산강, AI, 3000단어)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 focus:border-ib-600 outline-none" />
+          </div>
+          <!-- Category Filter -->
+          <select id="filter-category" onchange="renderStudyList()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+            <option value="all">모든 카테고리 (4개 영역)</option>
+            <option value="policy">1. 학교 IB 정책 (Policies)</option>
+            <option value="philosophy">2. IB 교육 철학·ATL/ATT·학습자상</option>
+            <option value="core">3. DP 핵심 과정 (TOK·EE·CAS)</option>
+            <option value="chemistry">4. IBDP 화학 교과·실험·운영</option>
+          </select>
+          <!-- Importance Filter -->
+          <select id="filter-importance" onchange="renderStudyList()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+            <option value="all">중요도 전체</option>
+            <option value="필수">필수 질문</option>
+            <option value="빈출">빈출 질문</option>
+            <option value="심화">심화 질문</option>
+          </select>
+          <!-- Status Filter -->
+          <select id="filter-status" onchange="renderStudyList()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+            <option value="all">상태 전체</option>
+            <option value="unpracticed">미연습</option>
+            <option value="review">보완 필요</option>
+            <option value="mastered">자신 있음</option>
+            <option value="bookmarked">북마크만</option>
+          </select>
+        </div>
+
+        <!-- Display Toggles & Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="text-xs font-semibold text-slate-500">
+            검색 결과: <span id="filtered-count" class="text-ib-800 font-bold">0</span>개 질문
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="toggle-english" type="checkbox" checked onchange="renderStudyList()" class="w-4 h-4 rounded text-ib-800 focus:ring-ib-600" />
+              영문 질문 보기
+            </label>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="toggle-sample" type="checkbox" checked onchange="renderStudyList()" class="w-4 h-4 rounded text-ib-800 focus:ring-ib-600" />
+              모범 답변 예시 보기
+            </label>
+            <button onclick="expandAllCards(true)" class="text-xs font-semibold text-ib-600 hover:underline">모두 펼치기</button>
+            <button onclick="expandAllCards(false)" class="text-xs font-semibold text-slate-500 hover:underline">모두 접기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Cards Container -->
+      <div id="study-question-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: MOCK INTERVIEW SIMULATOR ==================== -->
+    <section id="view-mock" class="hidden space-y-6">
+      <!-- Setup Panel -->
+      <div id="mock-setup-panel" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm max-w-3xl mx-auto">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-ib-50 text-ib-800 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="presentation" class="w-7 h-7"></i>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">실전 모의 인터뷰 시뮬레이터</h2>
+          <p class="text-sm text-slate-500 mt-1">IB 방문 평가단(Verification Visit Team)의 질문에 제한 시간 내에 구두로 답변하고 녹음해 점검해 보세요.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">출제 범위 (Category / Pool)</label>
+            <select id="mock-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+              <option value="all">전체 영역 통합</option>
+              <option value="policy">1. 학교 IB 정책</option>
+              <option value="philosophy">2. IB 교육 철학·ATL/ATT</option>
+              <option value="core">3. DP 핵심 과정 (TOK·EE·CAS)</option>
+              <option value="chemistry">4. IBDP 화학 교과·실험·운영</option>
+              <option value="review">보완 필요 질문만 집중 연습</option>
+              <option value="bookmarked">북마크한 질문만 집중 연습</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">문항 수 (Question Count)</label>
+            <select id="mock-count" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+              <option value="5">5문항 (핵심 집중)</option>
+              <option value="10" selected>10문항 (표준 모의)</option>
+              <option value="all">전체 문항</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">문항당 타이머 (Timer)</label>
+            <select id="mock-timer-setting" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+              <option value="60">1분 (핵심 요약 답변)</option>
+              <option value="120" selected>2분 (실전 권장 시간)</option>
+              <option value="180">3분 (심층 설명)</option>
+              <option value="0">타이머 끄기</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-2.5 w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input id="mock-shuffle" type="checkbox" checked class="w-4 h-4 rounded text-ib-800" />
+              <span class="text-sm font-semibold text-slate-700">질문 순서 무작위 섞기 (Shuffle)</span>
+            </label>
+          </div>
+        </div>
+
+        <button onclick="startMockInterview()" class="w-full py-3.5 rounded-xl bg-ib-800 hover:bg-ib-900 text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="play" class="w-5 h-5"></i>
+          모의 인터뷰 시작하기
+        </button>
+      </div>
+
+      <!-- Active Interview Stage -->
+      <div id="mock-stage-panel" class="hidden max-w-4xl mx-auto space-y-5">
+        <!-- Stage Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl px-5 py-3.5 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span id="mock-progress-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-ib-50 text-ib-800">1 / 10</span>
+            <span id="mock-cat-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-chem-50 text-chem-700">카테고리</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <!-- Timer Controls -->
+            <div id="mock-timer-box" class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl">
+              <i data-lucide="timer" class="w-4 h-4 text-slate-600"></i>
+              <span id="mock-timer-display" class="font-mono font-bold text-sm text-slate-900 w-12 text-center">02:00</span>
+              <button onclick="toggleTimer()" id="mock-timer-toggle-btn" class="p-1 rounded-lg hover:bg-slate-200 text-slate-700" title="시작/일시정지">
+                <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+              </button>
+              <button onclick="resetTimer()" class="p-1 rounded-lg hover:bg-slate-200 text-slate-700" title="초기화">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <button onclick="exitMockInterview()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+              종료
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span id="mock-imp-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold">필수</span>
+            <button id="mock-bookmark-btn" onclick="toggleMockBookmark()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 transition" title="북마크">
+              <i data-lucide="bookmark" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <h3 id="mock-q-ko" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug"></h3>
+          <p id="mock-q-en" class="text-sm sm:text-base text-slate-500 mt-3 italic leading-relaxed"></p>
+
+          <!-- Voice Recorder Widget -->
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <button id="btn-record-toggle" onclick="toggleRecording()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">
+                  <span id="record-dot" class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                  <span id="record-label">음성 답변 녹음 시작</span>
+                </button>
+                <span id="record-status-text" class="text-xs text-slate-500">마이크로 답변을 녹음하고 바로 들어볼 수 있습니다.</span>
+              </div>
+              <audio id="mock-audio-playback" controls class="hidden h-9 max-w-xs"></audio>
+            </div>
+          </div>
+
+          <!-- Collapsible Hints & Script Drawers -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="toggleMockDrawer('hint')" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-sm font-bold text-slate-700 transition">
+              <span class="flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i> 힌트 / 핵심 포인트 보기</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+            <button onclick="toggleMockDrawer('script')" class="flex items-center justify-between px-4 py-3 rounded-xl bg-chem-50 hover:bg-chem-100/70 border border-chem-200 text-sm font-bold text-chem-700 transition">
+              <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-chem-600"></i> 내 스크립트 & 모범 답변 보기</span>
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Hint Drawer Content -->
+          <div id="mock-drawer-hint" class="hidden mt-4 p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+            <div class="text-xs font-bold text-amber-900">면접관의 의도</div>
+            <p id="mock-intent" class="text-sm text-slate-700"></p>
+            <div class="text-xs font-bold text-amber-900 pt-1">핵심 답변 포인트</div>
+            <ul id="mock-keypoints" class="list-disc list-inside text-sm text-slate-700 space-y-1"></ul>
+          </div>
+
+          <!-- Script Drawer Content -->
+          <div id="mock-drawer-script" class="hidden mt-4 p-4 rounded-2xl bg-chem-50/70 border border-chem-200 space-y-3">
+            <div>
+              <div class="text-xs font-bold text-chem-800 mb-1">나만의 우리 학교 맞춤 답변 (My Script)</div>
+              <p id="mock-my-script" class="text-sm text-slate-800 whitespace-pre-wrap bg-white p-3 rounded-xl border border-chem-100"></p>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ib-800 mb-1">모범 답변 예시</div>
+              <p id="mock-sample-answer" class="text-sm text-slate-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Self-Evaluation & Navigation -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <button onclick="prevMockQuestion()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition flex items-center justify-center gap-1.5">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> 이전 문항
+          </button>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button onclick="evaluateAndNext('review')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i> 보완 필요
+            </button>
+            <button onclick="evaluateAndNext('mastered')" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition flex items-center justify-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i> 자신 있음 (다음)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mock Summary Panel -->
+      <div id="mock-summary-panel" class="hidden bg-white rounded-3xl p-8 border border-slate-200 shadow-md max-w-2xl mx-auto text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="award" class="w-9 h-9"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-slate-900">모의 인터뷰를 완료했습니다!</h2>
+        <p id="mock-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex justify-center gap-3 pt-2">
+          <button onclick="exitMockInterview()" class="px-6 py-3 rounded-xl bg-ib-800 hover:bg-ib-900 text-white font-bold text-sm transition">
+            설정 화면으로 돌아가기
+          </button>
+          <button onclick="switchTab('study')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            학습 목록에서 복습하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CUSTOM QUESTIONS & SCHOOL POLICY MEMO ==================== -->
+    <section id="view-custom" class="hidden space-y-6">
+      <!-- School 4 Core IB Policies Quick Reference Pad -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-ib-800"></i>
+              우리 학교 4대 IB 정책 핵심 요약 메모
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">인터뷰 중 학교 정책과 화학 교과의 연계를 일관되게 답변할 수 있도록 핵심 규정을 정리해 두세요. (자동 저장)</p>
+          </div>
+          <span id="policy-save-indicator" class="text-xs font-semibold text-emerald-600 hidden">저장됨 ✓</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-xs font-bold text-ib-800 mb-1.5">1. 학문적 진실성 정책 (Academic Integrity Policy)</label>
+            <textarea id="memo-integrity" oninput="savePolicyMemos()" rows="3" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-xs font-bold text-ib-800 mb-1.5">2. 평가 정책 (Assessment Policy)</label>
+            <textarea id="memo-assessment" oninput="savePolicyMemos()" rows="3" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-xs font-bold text-ib-800 mb-1.5">3. 포용 및 접근성 정책 (Inclusion & Access Policy)</label>
+            <textarea id="memo-inclusion" oninput="savePolicyMemos()" rows="3" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none"></textarea>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <label class="block text-xs font-bold text-ib-800 mb-1.5">4. 언어 정책 (Language Policy)</label>
+            <textarea id="memo-language" oninput="savePolicyMemos()" rows="3" class="w-full p-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Question Form -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2 mb-4">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-chem-600"></i>
+          나만의 예상 질문 추가하기
+        </h2>
+        <form id="custom-question-form" onsubmit="addCustomQuestion(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">카테고리 *</label>
+              <select id="cq-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+                <option value="policy">1. 학교 IB 정책</option>
+                <option value="philosophy">2. IB 교육 철학·ATL/ATT</option>
+                <option value="core">3. DP 핵심 과정 (TOK·EE·CAS)</option>
+                <option value="chemistry" selected>4. IBDP 화학 교과·실험·운영</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">중요도 *</label>
+              <select id="cq-importance" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ib-600 outline-none">
+                <option value="필수">필수</option>
+                <option value="빈출" selected>빈출</option>
+                <option value="심화">심화</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">한글 질문 (Korean Question) *</label>
+            <input id="cq-q-ko" type="text" required placeholder="예: 본교의 인근 대학(KENTECH 등) 연계 프로그램을 화학 수업에 어떻게 활용하시겠습니까?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">영문 질문 (English Question - 선택)</label>
+            <input id="cq-q-en" type="text" placeholder="e.g., How will you utilize local university partnerships in your Chemistry classes?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">핵심 답변 포인트 (쉼표로 구분)</label>
+            <input id="cq-keypoints" type="text" placeholder="예: 에너지·환경공학 연계, 첨단 기기 분석 체험, 지역사회 문제 해결" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">나만의 답변 스크립트</label>
+            <textarea id="cq-answer" rows="3" placeholder="질문에 대한 본인만의 답변을 미리 작성해 두세요." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ib-600 outline-none"></textarea>
+          </div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-chem-600 hover:bg-chem-700 text-white font-bold text-sm shadow-sm transition inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> 질문 추가하기
+          </button>
+        </form>
+      </div>
+
+      <!-- Custom Questions List -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <h3 class="text-base font-extrabold text-slate-900 mb-3">내가 추가한 예상 질문 (<span id="custom-q-count">0</span>)</h3>
+        <div id="custom-questions-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>IBDP 화학 인증 인터뷰 마스터 · 모든 데이터는 브라우저(localStorage)에 안전하게 자동 저장됩니다.</div>
+      <div>IB World School Verification Visit Prep · Chemistry (First Assessment 2025)</div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. DEFAULT QUESTION BANK (24 Authentic IBDP Chemistry Authorization Questions)
+    // -------------------------------------------------------------------------
+    const DEFAULT_QUESTIONS = [
+      // === Category 1: 학교 IB 정책 (School IB Policies) ===
+      {
+        id: "pol-1",
+        category: "policy",
+        importance: "필수",
+        questionKo: "학교의 학문적 진실성 정책(Academic Integrity Policy)을 화학 수업과 IA 지도 과정에서 어떻게 구체적으로 실천하시겠습니까? 특히 생성형 AI 활용과 실험 데이터 조작 방지 방안은 무엇입니까?",
+        questionEn: "How do you implement the school's Academic Integrity Policy in Chemistry, particularly regarding generative AI usage and preventing data fabrication in the Scientific Investigation (IA)?",
+        interviewerIntent: "교사가 학문적 진실성을 단순 처벌이 아닌 '예방과 교육'의 관점에서 이해하고 있는지, 화학 특유의 데이터 위변조 및 AI 활용 지침을 명확히 적용하는지 확인합니다.",
+        keyPoints: [
+          "실험 노트(Lab Logbook)의 실시간 기록 및 교사 서명/확인으로 Raw Data 진위 검증",
+          "생성형 AI는 아이디어 브레인스토밍·문법 교정 등 허용 범위 내에서만 사용하고 반드시 출처(APA 7판) 명시",
+          "카피킬러(Copykiller) 등 표절 검사 도구 활용 및 5월 말 초안 1회 피드백 단계에서 진정성 점검"
+        ],
+        sampleAnswerKo: "봉황고의 학문적 진실성 정책에 따라 화학 교과에서는 '실험 데이터의 투명성'을 최우선으로 지도합니다. 모든 IA 실험은 학교 과학중점 전용 실험실에서 교사 감독하에 수행하며, 학생들은 실험 노트에 원시 데이터(Raw Data)를 즉시 기록하고 교사의 확인을 받습니다. 또한 생성형 AI 활용 시 허용 범위와 APA 7판 인용 규칙을 사전 교육하며, 고3 5월 말 초안 검토 및 7월 말 최종 제출 시 카피킬러 검증을 통해 학문적 진실성을 철저히 담보합니다.",
+        ibKeywords: ["Academic Integrity", "Raw Data", "APA 7th", "Generative AI", "Authenticity"]
+      },
+      {
+        id: "pol-2",
+        category: "policy",
+        importance: "필수",
+        questionKo: "학교의 평가 정책(Assessment Policy)이 화학 교과의 형성평가(Formative)와 총괄평가(Summative), 그리고 IB 1~7점 등급 산출에 어떻게 반영됩니까?",
+        questionEn: "How is the school's Assessment Policy reflected in your formative and summative assessments, and how do you align them with IB 1–7 grade boundaries?",
+        interviewerIntent: "IB의 준거지향평가(Criterion-referenced assessment) 철학을 이해하고, 형성평가 피드백이 학생의 성장을 돕도록 설계되었는지 확인합니다.",
+        keyPoints: [
+          "상대평가가 아닌 IB 평가 목표(AO1~AO4) 및 준거(Criterion) 기반 평가 운영",
+          "형성평가(실험 보고서 초안, 개념 퀴즈, Paper 1B 데이터 해석 연습)를 통한 지속적 피드백 제공",
+          "복수 과학 선택자(생물+화학)의 부담 완화를 위해 생물 IA(7월 중순)와 화학 IA(7월 말) 마감일을 2주 간격으로 분리 운영"
+        ],
+        sampleAnswerKo: "화학 교과에서는 IB 평가 목표(AO1~AO4)에 맞춰 형성평가와 총괄평가를 균형 있게 설계했습니다. 단원별 형성평가에서는 2025 신가이드의 Paper 1B 유형인 오차 전파와 그래프 해석을 반복 훈련하고 피드백을 제공합니다. 총괄평가는 IB 기출 수준과 등급 경계(Grade Boundaries)를 참고해 1~7점으로 환산·안내하며, 특히 본교 평가 캘린더에 따라 생물 IA와 화학 IA 마감일을 2주 간격으로 분리하여 학생들의 평가 부담을 체계적으로 관리합니다.",
+        ibKeywords: ["Criterion-referenced", "Formative Assessment", "Grade Boundaries", "Assessment Calendar"]
+      },
+      {
+        id: "pol-3",
+        category: "policy",
+        importance: "필수",
+        questionKo: "학교의 포용 및 접근성 정책(Inclusion/Access Policy)에 따라, 학습 속도나 배경이 다양한 학생들을 화학 수업과 실험실에서 어떻게 지원(차별화, Differentiation)하시겠습니까?",
+        questionEn: "In alignment with the school's Inclusion Policy, how do you differentiate instruction and ensure equitable access in Chemistry classes and lab sessions?",
+        interviewerIntent: "개방형 진입(Open Access) 원칙을 운영하는 학교에서 학습 격차나 특수 교육적 요구(SEN)를 가진 학생을 배제하지 않고 지원하는 구체적 전략이 있는지 확인합니다.",
+        keyPoints: [
+          "성적 커트라인 없는 개방형 진입(Open Access) 원칙에 맞춘 스캐폴딩(Scaffolding) 제공",
+          "Johnstone's Triangle(거시-미시-기호) 기반 시각적 모델(MolView, ChemSketch) 활용으로 추상적 개념 이해 지원",
+          "실험실 안전 및 접근성 확보(시각/청각 자료 병행, 단계별 실험 프로토콜 제공, IB Access Arrangements 준수)"
+        ],
+        sampleAnswerKo: "봉황고는 개방형 진입(Open Access) 원칙을 따르므로 학생들의 사전 과학·수학 역량 스펙트럼이 다양합니다. 저는 거시적 실험 관찰과 MolView 같은 3D 분자 모델링 도구를 결합해 추상적 화학 개념을 시각화하는 스캐폴딩을 제공합니다. 또한 실험 시 단계별 체크리스트와 MSDS 시각 자료를 제공하여 모든 학생이 안전하게 참여하도록 돕고, 필요시 IB 코디네이터와 협력해 시험 시간 연장 등 공식적 접근성 지원(Access Arrangements)을 연계합니다.",
+        ibKeywords: ["Inclusion", "Open Access", "Differentiation", "Scaffolding", "Access Arrangements"]
+      },
+      {
+        id: "pol-4",
+        category: "policy",
+        importance: "필수",
+        questionKo: "'모든 교사는 언어 교사이다(Every teacher is a language teacher)'라는 IB 언어 정책(Language Policy)을 한국어 DP 화학 수업에서 어떻게 구현하시겠습니까?",
+        questionEn: "How do you enact the IB Language Policy principle that 'every teacher is a language teacher' in your Korean-medium DP Chemistry classroom?",
+        interviewerIntent: "한국어 DP 수업이라도 화학 전문 용어, IB 지시어(Command Terms), 학술적 글쓰기(IA) 및 영어 학술 자료 접근성을 체계적으로 지도하는지 확인합니다.",
+        keyPoints: [
+          "IB 지시어(Command Terms: State, Outline, Explain, Evaluate 등)의 정확한 의미와 서술 방식 지도",
+          "한국어 화학 용어와 IUPAC 영문 용어를 병기하여 국제적 소통 역량 및 대학 전공 연계 강화",
+          "IA 보고서 작성 시 과학적·논리적 학술 문체(Academic Writing)와 데이터 북릿(Chemistry Data Booklet) 독해 지도"
+        ],
+        sampleAnswerKo: "화학은 기호와 수식, 그리고 정확한 학술 용어로 소통하는 교과입니다. 수업 중 IB 지시어(예: 설명하시오 vs 평가하시오)에 따른 답변 구조를 명시적으로 지도하여 학생들이 Paper 2 확장 응답에서 요구되는 논리적 글쓰기를 익히도록 합니다. 또한 수업은 한국어로 진행하되 IUPAC 영문 용어와 데이터 북릿의 핵심 표기를 병기하여, 학생들이 국내외 과학계 자료를 자유롭게 탐색할 수 있도록 지원합니다.",
+        ibKeywords: ["Language Policy", "Command Terms", "Academic Language", "IUPAC", "Data Booklet"]
+      },
+      {
+        id: "pol-5",
+        category: "policy",
+        importance: "빈출",
+        questionKo: "학생들이 화학 SL과 HL 중 자신에게 맞는 수준을 선택하도록 어떻게 안내하며, 학기 중 수준 변경(Level Change)이 필요할 때의 절차는 무엇입니까?",
+        questionEn: "How do you guide students in choosing between Chemistry SL and HL, and what is the procedure if a student needs to change levels?",
+        interviewerIntent: "학생의 진로, 적성, 학습 부담을 균형 있게 고려한 과목 선택 상담 체계와 유연한 지원 절차가 있는지 확인합니다.",
+        keyPoints: [
+          "SL(170h, 실험 40h)과 HL(255h, 실험 60h)의 시수, 심화 주제(AHL), 수학적 요구 역량 명확히 안내",
+          "의·약학, 화학공학, 이차전지/반도체 등 진로에 따른 이중과학(생물+화학, 4 HL 포함) 옵션 상담",
+          "DP 1학년 초기 진단 및 학부모·코디네이터 협의를 통한 합리적 수준 조정 절차 준수"
+        ],
+        sampleAnswerKo: "과목 선택 설명회와 개별 상담을 통해 SL(본교 170시간)과 HL(본교 255시간)의 학습량, AHL 심화 주제(열역학, 분광학, 유기 메커니즘 등), 그리고 진로 연계성을 투명하게 안내합니다. 특히 이공·메디컬 진로를 희망하는 학생들에게는 생물+화학 동시 선택 옵션을 안내하되 학습 부담을 함께 점검합니다. 입학 후에도 형성평가 결과를 바탕으로 코디네이터, 학부모와 협의하여 일정 기한 내 HL에서 SL로 유연하게 조정할 수 있는 절차를 운영합니다.",
+        ibKeywords: ["Subject Choice", "SL vs HL", "Double Science", "Student Well-being"]
+      },
+      {
+        id: "pol-6",
+        category: "policy",
+        importance: "빈출",
+        questionKo: "우리 학교의 미션(Mission Statement)과 IB의 미션이 화학 교과의 교육 목표와 어떻게 연결된다고 생각하십니까?",
+        questionEn: "How do your Chemistry curriculum goals align with both the school's Mission Statement and the IB Mission Statement?",
+        interviewerIntent: "교사가 학교 미션과 IB 미션을 단순히 암기하는 것이 아니라, 실제 교과 수업의 방향성으로 내면화했는지 확인합니다.",
+        keyPoints: [
+          "봉황고 미션('자기주도적 도전', '배움과 베품이 공존하는 지역과 인류 공동체')과 IB 미션('탐구심·배려심·더 평화로운 세상')의 일치",
+          "화학을 통해 지역 환경·에너지 문제(예: 영산강 수질, 친환경 에너지)를 탐구하고 해법을 나누는 실천적 학습",
+          "단순 공식 암기가 아닌 지속 가능한 미래 소재·에너지 해법을 탐색하는 책임감 있는 과학자 양성"
+        ],
+        sampleAnswerKo: "봉황고등학교의 미션인 '배움을 통한 베품, 베품을 위한 배움'과 자기주도적 도전 정신은 탐구심과 배려심으로 더 나은 세상을 만드는 IB 미션과 깊이 맞닿아 있습니다. 화학 수업에서는 학생 스스로 연구 질문을 던져 탐구하는 자기주도성을 기르고, 녹색화학(Green Chemistry)과 영산강 수질 분석 같은 지역 연계 프로젝트를 통해 과학적 지식이 지역사회와 인류의 지속 가능성에 기여하는 경험을 제공합니다.",
+        ibKeywords: ["IB Mission", "School Mission", "Sustainability", "Glocal Curriculum"]
+      },
+
+      // === Category 2: IB 교육 철학 및 교수법 (IB Philosophy, ATL/ATT & Learner Profile) ===
+      {
+        id: "phi-1",
+        category: "philosophy",
+        importance: "필수",
+        questionKo: "IB 학습자상(IB Learner Profile)의 10가지 특성 중 화학 수업에서 특히 강조하고 싶은 특성은 무엇이며, 수업 활동으로 어떻게 구현하시겠습니까?",
+        questionEn: "Which attributes of the IB Learner Profile do you emphasize most in Chemistry, and how do you foster them through classroom activities?",
+        interviewerIntent: "학습자상이 포스터에 머물지 않고 실제 수업 설계와 학생 성찰(Reflection)에 자연스럽게 녹아있는지 확인합니다.",
+        keyPoints: [
+          "탐구하는 사람(Inquirers): 2025 신가이드의 연결 질문(Linking Questions)과 학생 주도 IA 실험 설계",
+          "원칙을 지키는 사람(Principled): 실험실 안전 수칙(MSDS) 준수, 오차를 숨기지 않는 정직한 데이터 보고",
+          "성찰하는 사람(Reflective): 실험 오차 원인 분석 및 개선 방안 도출(Evaluation)"
+        ],
+        sampleAnswerKo: "화학 수업에서는 특히 '탐구하는 사람(Inquirers)', '원칙을 지키는 사람(Principled)', '성찰하는 사람(Reflective)'을 중점적으로 기릅니다. 학생들은 정해진 답을 확인하는 실험이 아니라 스스로 가설을 세워 탐구하고, 예상과 다른 실험 결과가 나와도 데이터를 조작하지 않고 정직하게 보고하며(Principled), 불확실성 전파와 오차 원인을 분석해 실험 설계를 개선하는 성찰(Reflective) 과정을 매 실험마다 실천합니다.",
+        ibKeywords: ["IB Learner Profile", "Inquirers", "Principled", "Reflective"]
+      },
+      {
+        id: "phi-2",
+        category: "philosophy",
+        importance: "필수",
+        questionKo: "화학 교과에서 국제적 소양(International-Mindedness)을 어떻게 함양할 수 있습니까? 구체적인 수업 사례를 말씀해 주세요.",
+        questionEn: "How do you foster International-Mindedness in Chemistry? Please share specific classroom examples.",
+        interviewerIntent: "자연과학인 화학에서도 글로벌 이슈, 국제 표준, 과학사의 다문화적 기여를 통해 국제적 소양을 기를 수 있음을 이해하는지 확인합니다.",
+        keyPoints: [
+          "기후 변화, 탄소 중립, 플라스틱 오염, 녹색화학(Atom Economy) 등 국경을 초월한 글로벌 이슈 탐구",
+          "IUPAC 명명법 및 SI 단위계 등 전 세계 과학자들이 공유하는 보편적 소통 언어의 가치 이해",
+          "주기율표 발전사나 하버-보슈법의 양면성(식량 증산 vs 화학무기) 등 과학 기술의 글로벌 윤리 토론"
+        ],
+        sampleAnswerKo: "화학은 그 자체로 전 세계가 IUPAC 명명법과 SI 단위라는 공통 언어로 소통하는 국제적 학문입니다. 수업에서는 반응성(Reactivity) 단원의 녹색화학·원자 경제성(Atom Economy)을 배우며 탄소 중립과 이차전지 재활용 같은 글로벌 에너지 과제를 다룹니다. 또한 하버-보슈법이 인류 식량 문제 해결과 전쟁에 미친 양면성을 토론하며, 과학 지식이 인류 공동체에 미치는 국제적 책임을 성찰하도록 지도합니다.",
+        ibKeywords: ["International-Mindedness", "Green Chemistry", "IUPAC", "Global Context"]
+      },
+      {
+        id: "phi-3",
+        category: "philosophy",
+        importance: "필수",
+        questionKo: "IB의 학습 방법(ATL: Approaches to Learning) 5가지 영역을 화학 수업 및 실험 활동에 어떻게 명시적으로 통합하시겠습니까?",
+        questionEn: "How do you explicitly integrate the five Approaches to Learning (ATL) skill categories into your Chemistry lessons and practical work?",
+        interviewerIntent: "ATL 스킬이 우연히 습득되는 것이 아니라 단원 계획(Unit Planner)에 의도적으로 설계·지도되는지 확인합니다.",
+        keyPoints: [
+          "사고 기능(Thinking): Johnstone's Triangle을 활용한 거시-미시-기호 간 전환 및 분광 스펙트럼 통합 추론",
+          "연구 기능(Research): 신뢰할 수 있는 화학 문헌값(Literature Value) 탐색 및 데이터 불확실성 처리",
+          "자기관리 기능(Self-management): IA 마일스톤(주제 선정-예비 실험-초안-최종) 일정 관리 및 스트레스 관리"
+        ],
+        sampleAnswerKo: "단원 계획(Unit Planner) 수립 시 매 단원마다 핵심 ATL 스킬을 명시합니다. 예를 들어 산·염기 적정 실험에서는 실험 기구 오차를 계산하고 문헌값과 비교하는 '연구 및 비판적 사고 기능'을 훈련하고, 2인 1조 실험과 CSP 프로젝트에서는 역할 분담을 통한 '사회적·의사소통 기능'을 기릅니다. 특히 IA 기간에는 단계별 체크리스트를 제공해 학생들이 스스로 일정을 통제하는 '자기관리 기능'을 체득하도록 돕습니다.",
+        ibKeywords: ["ATL Skills", "Thinking Skills", "Research Skills", "Self-management", "Unit Planner"]
+      },
+      {
+        id: "phi-4",
+        category: "philosophy",
+        importance: "빈출",
+        questionKo: "IB의 교수 방법(ATT: Approaches to Teaching) 중 '탐구 기반(Inquiry-based)' 및 '개념 기반(Concept-based)' 수업을 화학에서 어떻게 실행하시겠습니까?",
+        questionEn: "How do you implement inquiry-based and concept-based teaching (ATT) in your Chemistry classroom?",
+        interviewerIntent: "한국의 전통적 강의식·문제풀이식 화학 수업에서 벗어나 IB식 탐구·개념 중심 교수법으로 전환할 준비가 되어 있는지 확인합니다.",
+        keyPoints: [
+          "2025 신가이드의 핵심 개념인 '구조(Structure)'와 '반응성(Reactivity)'의 상호작용 중심으로 단원 재구성",
+          "공식 암기 전 현상 관찰(거시) → 질문 생성 → 실험/데이터 분석 → 원리 도출의 탐구 사이클 적용",
+          "실생활 맥락(Contextualized: 연료전지, 완충용액과 혈액 pH 등)을 활용한 개념 전이(Transfer)"
+        ],
+        sampleAnswerKo: "기존의 단편적 지식 암기에서 벗어나, 2025 신가이드의 두 기둥인 '구조가 반응성을 결정하고, 반응이 다시 구조를 바꾼다'는 핵심 개념을 중심으로 수업을 설계합니다. 예를 들어 결합 삼각형(Bonding Triangle)을 배울 때, 먼저 미지 물질의 용해도와 전기전도도를 직접 측정(탐구)하게 한 뒤 그 데이터를 바탕으로 결합 모델을 스스로 추론하도록 이끌어 깊이 있는 개념적 이해를 유도합니다.",
+        ibKeywords: ["ATT", "Inquiry-based", "Concept-based", "Conceptual Understanding"]
+      },
+
+      // === Category 3: DP 핵심 과정 연계 (DP Core: TOK, EE, CAS) ===
+      {
+        id: "core-1",
+        category: "core",
+        importance: "필수",
+        questionKo: "화학 수업에서 지식 이론(TOK: Theory of Knowledge)과 과학의 본성(NOS: Nature of Science)을 어떻게 자연스럽게 연계하시겠습니까?",
+        questionEn: "How do you naturally integrate Theory of Knowledge (TOK) and Nature of Science (NOS) into your Chemistry teaching?",
+        interviewerIntent: "TOK가 별도 과목이 아니라 교과 수업 속에서 '우리는 이것을 어떻게 아는가?'라는 지식 질문으로 살아 움직이는지 확인합니다.",
+        keyPoints: [
+          "과학 모델의 한계와 패러다임 전환: 돌턴→톰슨→러더퍼드→보어→오비탈 모델의 진화 과정 탐구",
+          "측정과 확실성: 실험 데이터의 불확실성(Uncertainty)이 존재하는 상황에서 과학적 지식은 얼마나 확실한가?",
+          "귀납적 추론과 반증 가능성: 주기율표의 빈칸을 예측한 멘델레예프의 사례와 이상기체 방정식의 한계"
+        ],
+        sampleAnswerKo: "화학은 눈에 보이지 않는 미시 세계를 모델로 설명하는 학문이기에 TOK와 매우 밀접합니다. 원자 모델의 변천사나 VSEPR 이론을 다룰 때 '실제와 완벽히 일치하지 않는 모델이 왜 과학적으로 유용한가?'라는 지식 질문을 던집니다. 또한 실험 수업에서는 측정 불확실성과 오차 전파를 다루며 '데이터의 한계 속에서 과학적 결론의 타당성을 어떻게 정당화할 수 있는가?'를 학생들과 토론합니다.",
+        ibKeywords: ["TOK", "Nature of Science (NOS)", "Knowledge Questions", "Scientific Models", "Paradigm Shift"]
+      },
+      {
+        id: "core-2",
+        category: "core",
+        importance: "필수",
+        questionKo: "화학 소논문(EE: Extended Essay) 지도교사(Supervisor)로서 학생의 주제 선정, 실험 안전, 그리고 3회의 공식 성찰 면담(RPPF)을 어떻게 지원하시겠습니까?",
+        questionEn: "As a Chemistry Extended Essay (EE) supervisor, how will you support students with topic selection, lab safety, and the three mandatory reflection sessions (RPPF)?",
+        interviewerIntent: "EE 지도교사의 역할과 한계(권장 지도 시간 3~5시간, 편집 금지, 안전 윤리 규정) 및 2027 개정 가이드 방향성을 숙지하고 있는지 확인합니다.",
+        keyPoints: [
+          "IA와 주제가 중복(Double Dipping)되지 않도록 명확히 구분하고, 4,000단어 규모에 맞는 깊이 있는 연구 질문(RQ) 조언",
+          "실험 착수 전 위험성 평가(Risk Assessment) 및 MSDS 검토로 안전한 실험 환경 보장",
+          "3회의 공식 성찰 면담(초기-중간-최종 Viva Voce)을 통해 학생의 학문적 진정성 확인 및 RPPF 작성 지원"
+        ],
+        sampleAnswerKo: "화학 EE 지도교사로서 저는 학생이 화학 IA와 주제가 겹치지 않으면서도 학교 실험실 인프라 내에서 안전하게 수행할 수 있는 독창적 연구 질문을 세우도록 안내합니다. 실험 전 반드시 위험성 평가와 시약 안전성(MSDS)을 사전 승인하며, 총 3~5시간의 공식 지도 범위 내에서 학생의 자율성을 존중합니다. 특히 3회의 성찰 면담과 최종 구술 면담(Viva Voce)을 통해 학생의 연구 과정과 학문적 진정성을 면밀히 확인하겠습니다.",
+        ibKeywords: ["Extended Essay (EE)", "Supervisor", "RPPF", "Viva Voce", "No Double Dipping"]
+      },
+      {
+        id: "core-3",
+        category: "core",
+        importance: "빈출",
+        questionKo: "화학 교과에서 배운 지식과 역량이 학생들의 CAS(창의·활동·봉사) 프로젝트와 어떻게 유기적으로 연결될 수 있습니까?",
+        questionEn: "How can students connect their learning in Chemistry with meaningful CAS (Creativity, Activity, Service) experiences?",
+        interviewerIntent: "교실 안의 배움이 교실 밖의 실천적 삶으로 확장되도록 교과 교사가 CAS의 가치를 이해하고 격려하는지 확인합니다.",
+        keyPoints: [
+          "봉사(Service) 연계: 지역 초·중학생 대상 안전한 생활 화학 실험 멘토링 또는 영산강 환경 정화·수질 모니터링 캠페인",
+          "창의(Creativity) 연계: 친환경 바이오 플라스틱 제작, 천연 염색 또는 교내 탄소 발자국 줄이기 캠페인 기획",
+          "CAS는 성적 평가 대상이 아닌 18개월 이상의 지속적 성찰과 전인적 성장의 여정임을 안내"
+        ],
+        sampleAnswerKo: "화학 수업에서 다룬 환경·에너지 주제가 학생들의 자발적인 CAS 프로젝트로 확장되도록 영감을 제공합니다. 예를 들어 산·염기와 수질 분석을 배운 학생들이 지역 하천인 영산강의 수질을 모니터링하고 결과를 지역사회에 알리는 봉사(Service) 활동을 기획하거나, 교내 폐기물 분리배출과 친환경 소재를 알리는 창의(Creativity) 캠페인을 전개할 수 있습니다. 이는 본교의 '배움을 통한 베품' 미션과도 완벽히 부합합니다.",
+        ibKeywords: ["CAS", "Service Learning", "Real-world Connection", "Reflection"]
+      },
+
+      // === Category 4: IBDP 화학 교과 및 운영 (Chemistry Curriculum, Lab & Collaboration) ===
+      {
+        id: "chem-1",
+        category: "chemistry",
+        importance: "필수",
+        questionKo: "2025년 첫 평가가 적용되는 개정 IBDP 화학 교육과정(New Chemistry Syllabus)의 가장 큰 변화는 무엇이며, 이를 본교 교육과정에 어떻게 반영하셨습니까?",
+        questionEn: "What are the major changes in the new IBDP Chemistry syllabus (First Assessment 2025), and how have you incorporated them into your course plan?",
+        interviewerIntent: "교사가 최신 2025 신가이드를 정확히 숙지하고 있으며, 구 교육과정(Option 단원 등)과 혼동하지 않고 새 구조에 맞춰 수업을 설계했는지 검증합니다.",
+        keyPoints: [
+          "기존 Option 단원(Paper 3) 폐지 및 22개 소주제를 '구조(Structure 1–3)'와 '반응성(Reactivity 1–3)'의 두 기둥으로 개념 기반 재편",
+          "평가 구조 개편: Paper 1(1A 객관식 + 1B 데이터·실험 기반 서술형, 36%), Paper 2(44%), IA(20%)",
+          "연결 질문(Linking Questions)을 활용한 나선형·통합적 단원 계획 및 본교 시수(SL 170h, HL 255h) 편성 완료"
+        ],
+        sampleAnswerKo: "2025 신가이드의 핵심은 기존 선택 단원(Option)이 본 과정에 통합되고, 전체 내용이 '구조(Structure 1~3)'와 '반응성(Reactivity 1~3)'이라는 두 개념적 기둥으로 재편된 점입니다. 또한 Paper 1B가 신설되어 실험 설계와 데이터 해석 역량이 한층 중요해졌습니다. 본교에서는 SL 170시간, HL 255시간의 충분한 시수를 확보하여 연결 질문(Linking Questions)을 중심으로 단원을 유기적으로 배치하고, 매 단원마다 Paper 1B 유형의 데이터 분석 훈련을 통합했습니다.",
+        ibKeywords: ["First Assessment 2025", "Structure & Reactivity", "Linking Questions", "Paper 1B"]
+      },
+      {
+        id: "chem-2",
+        category: "chemistry",
+        importance: "필수",
+        questionKo: "IBDP 화학의 필수 실험 프로그램(PSOW: Practical Scheme of Work, SL 40시간 / HL 60시간)을 어떻게 계획하고 운영하실 예정입니까?",
+        questionEn: "How have you planned and how will you manage the Practical Scheme of Work (PSOW: 40 hours for SL, 60 hours for HL)?",
+        interviewerIntent: "실험 시수(SL 40h, HL 60h)가 단순 시연이 아니라 학생 직접 수행(Hands-on), 시뮬레이션, IA(10h), CSP(10h)를 포함해 체계적으로 문서화·관리되는지 확인합니다.",
+        keyPoints: [
+          "SL 40시간 / HL 60시간 내 정규 실험, IA(10시간), CSP(10시간)의 균형 잡힌 배분",
+          "필수 실험 기술(적정, 열량계, 반응 속도 측정, 분광광도계 UV-Vis, pH 센서 등) 및 디지털 데이터 로깅 활용",
+          "과학중점 전용 화학 실험실 인프라를 활용한 정량 실험 및 학생별 실험 이수 기록(PSOW Tracker) 관리"
+        ],
+        sampleAnswerKo: "본교의 과학중점 전용 화학 실험실 인프라를 바탕으로 SL 40시간, HL 60시간의 실험 프로그램(PSOW)을 2년 과정에 걸쳐 체계적으로 편성했습니다. 여기에는 IA 10시간과 CSP 10시간이 포함되며, 나머지 시간 동안 산·염기 적정, 열량계 ΔH 측정, 속도론, UV-Vis 분광 분석 등 핵심 정량 실험을 학생들이 직접 수행합니다. 또한 디지털 센서와 데이터 분석 도구를 적극 활용해 실험 결과를 미시적 입자 모델과 연결하는 훈련을 진행합니다.",
+        ibKeywords: ["PSOW", "40h SL / 60h HL", "Hands-on Labs", "Data Logging", "Experimental Skills"]
+      },
+      {
+        id: "chem-3",
+        category: "chemistry",
+        importance: "필수",
+        questionKo: "내부평가인 과학적 조사(IA: Scientific Investigation)의 2025년 개정 기준과 지도 원칙(특히 '초안 1회 피드백' 규정)을 어떻게 준수하시겠습니까?",
+        questionEn: "How will you manage the Scientific Investigation (IA) under the 2025 criteria, particularly enforcing the 'one draft feedback' rule and student-led research questions?",
+        interviewerIntent: "IA의 새 평가 준거(4개 기준 각 6점=24점, 최대 3,000단어), 학생 주도성, 그리고 교사의 과도한 개입을 막는 1회 피드백 규정을 정확히 아는지 확인합니다.",
+        keyPoints: [
+          "4대 평가 준거(연구 설계, 데이터 분석, 결론, 평가 — 각 6점, 총 24점) 및 최대 3,000단어 제한 준수",
+          "학생 스스로 정량적 연구 질문(RQ)을 설정하되, 고3 5월 말 초안 제출 시 교사는 구두/서면으로 '단 1회'만 조언(직접 수정 금지)",
+          "고3 7월 말 최종 마감(생물 IA와 2주 간격 분리) 및 2025 신가이드의 소그룹(최대 3인) 데이터 수집 협업 시 개별 RQ 독립성 유지 규정 숙지"
+        ],
+        sampleAnswerKo: "2025 신가이드에 따라 화학 IA는 최대 3,000단어, 4대 기준(설계·데이터분석·결론·평가, 총 24점)으로 평가됩니다. 저는 고2 말부터 예비 탐구와 오차 전파 계산을 충분히 연습시켜 학생들이 스스로 정량적 연구 질문(RQ)을 수립하도록 돕습니다. 특히 IB 규정을 엄격히 준수해 고3 5월 말 초안에 대해 단 1회만 방향성 위주의 피드백을 제공하고 직접 첨삭은 하지 않으며, 7월 말 최종 마감 전 카피킬러와 APA 7판 검증을 완료합니다.",
+        ibKeywords: ["Scientific Investigation (IA)", "3,000 words", "One Draft Rule", "24 Marks", "Student-led RQ"]
+      },
+      {
+        id: "chem-4",
+        category: "chemistry",
+        importance: "필수",
+        questionKo: "협력 과학 프로젝트(CSP: Collaborative Sciences Project, 구 Group 4 Project)를 타 과학 교과와 어떻게 기획하고 운영하실 예정입니까?",
+        questionEn: "How do you plan to organize and facilitate the Collaborative Sciences Project (CSP) with other science subjects?",
+        interviewerIntent: "2025 신가이드에서 명칭과 성격이 개편된 CSP(10시간 필수, 과정 중심, 100단어 성찰문)를 실제 학교 맥락에 맞게 구체적으로 기획했는지 확인합니다.",
+        keyPoints: [
+          "고2 9월에 화학·생물 수강생들이 융합 팀을 구성하여 정규 10시간 동안 공동 탐구 수행",
+          "지역 환경·에너지 이슈(예: 영산강 용존산소/인산염 정량 분석 및 자원 순환)를 주제로 학제 간 협업",
+          "결과물보다 협업 과정(Planning, Action, Evaluation)을 중시하며, 프로젝트 종료 후 100단어 성찰문 작성 및 아카이빙"
+        ],
+        sampleAnswerKo: "본교는 고2 9월에 화학과 생물 수강생들이 혼합 팀을 이루어 10시간 규모의 협력 과학 프로젝트(CSP)를 운영할 계획입니다. 예를 들어 지역 하천인 '영산강의 수질과 생태계 건강성'이라는 공통 주제 아래, 화학 팀은 용존산소(DO)와 인산염을 정량 분석하고 생물 팀은 수생 미생물 및 생태 지표를 조사하여 통합 해법을 발표합니다. 종료 후에는 모든 학생이 협업 과정에서의 배움을 담은 100단어 성찰문을 작성하도록 지도합니다.",
+        ibKeywords: ["Collaborative Sciences Project (CSP)", "Interdisciplinary", "10 Hours", "100-word Reflection"]
+      },
+      {
+        id: "chem-5",
+        category: "chemistry",
+        importance: "필수",
+        questionKo: "화학 실험실의 안전 관리(Safety), 유해 시약 처리, 그리고 IBDP 운영을 위한 기자재 및 예산 확보는 어떻게 준비되어 있습니까?",
+        questionEn: "How are lab safety, hazardous waste disposal, and equipment/budget resources managed to support IBDP Chemistry?",
+        interviewerIntent: "방문 평가단은 실제 실험실 투어(Facility Tour)를 진행합니다. 안전 장비 구비, MSDS 비치, 폐수 처리, 지속 가능한 예산 계획이 실질적으로 갖춰져 있는지 확인합니다.",
+        keyPoints: [
+          "과학중점 전용 화학 실험실 내 흄 후드(Fume Hood), 비상 샤워기, 세안기, 소화기 및 MSDS 안전 수칙 상시 비치",
+          "모든 실험 전 위험성 평가(Risk Assessment) 및 보호구(보안경, 실험복, 니트릴 장갑) 착용 의무화",
+          "지정 폐수 분리 수거 및 전문 업체 위탁 처리, 연간 IB 실험 소모품 및 센서/분광기 유지보수 예산 확보"
+        ],
+        sampleAnswerKo: "봉황고는 과학중점학교 인프라를 기반으로 흄 후드, 비상 샤워기, 세안기, 시약장 환기 시스템이 완비된 전용 화학 실험실을 보유하고 있습니다. 모든 학생은 학기 초 안전 교육을 이수하고 실험 전 MSDS 기반 위험성 평가를 확인하며, 폐시약은 성상별 분리 수거 후 전문 처리 업체를 통해 안전하게 폐기합니다. 또한 매년 학교 예산에 IB 화학 IA와 PSOW에 필요한 시약, 센서, 유리 기구 확충 비용이 안정적으로 반영되어 있습니다.",
+        ibKeywords: ["Lab Safety", "MSDS", "Risk Assessment", "Fume Hood", "Resource Management"]
+      },
+      {
+        id: "chem-6",
+        category: "chemistry",
+        importance: "빈출",
+        questionKo: "SL 학생과 HL 학생이 한 교실에서 함께 수업을 듣는 상황(Combined Class)이 발생한다면, 교육과정과 시수 차이를 어떻게 효과적으로 운영하시겠습니까?",
+        questionEn: "If SL and HL students are taught in a combined class, how will you effectively manage the differences in syllabus content and teaching hours?",
+        interviewerIntent: "후보학교 초기에는 소수 인원으로 인해 SL/HL 합반이 발생할 수 있으므로, 이에 대한 현실적이고 구체적인 교수·시간표 운영 전략이 있는지 확인합니다.",
+        keyPoints: [
+          "공통 핵심 개념(SL/HL 공통 170h 영역)은 합반으로 함께 탐구하여 협업 시너지 극대화",
+          "HL 전용 심화 주제(AHL: 추가 85h)는 별도의 HL 전용 블록 타임(분반 시수)에 편성하여 깊이 있게 지도",
+          "합반 수업 시에도 HL 학생에게는 심화 확장 질문(Extension Tasks)을 제공하는 차별화 전략 적용"
+        ],
+        sampleAnswerKo: "만약 SL과 HL 합반 수업이 편성된다면, 공통 핵심 개념과 기본 실험은 함께 진행하되, HL 심화 주제(AHL: 엔트로피·깁스 에너지, 다단계 메커니즘, NMR 구조 규명 등)와 추가 20시간의 심화 실험은 별도의 HL 전용 시수로 분리 운영합니다. 또한 공통 수업 시간에도 HL 학생들에게는 분광 스펙트럼 해석이나 수리적 유도 같은 심화 확장 과제를 부여해 두 수준 모두 권장 시수(SL 170h, HL 255h)와 학업 성취를 온전히 달성하도록 관리합니다.",
+        ibKeywords: ["Combined Class", "SL/HL Differentiation", "Timetabling", "AHL"]
+      },
+      {
+        id: "chem-7",
+        category: "chemistry",
+        importance: "빈출",
+        questionKo: "IBDP 화학 교사로서 학교 내 타 교과 교사(생물, 수학, TOK 등)와의 협력적 계획(Collaborative Planning)은 어떻게 이루어지고 있습니까?",
+        questionEn: "How do you engage in collaborative planning with other DP teachers (e.g., Biology, Mathematics, TOK) at your school?",
+        interviewerIntent: "IB는 교사 개인의 고립된 수업이 아닌 '정기적인 협력적 계획 시간(Collaborative Planning Time)'을 필수 기준(Standards and Practices)으로 요구합니다.",
+        keyPoints: [
+          "정기적인 주간/격주 IB 교사 협의회(Collaborative Planning Time) 참여 및 교육과정 맵핑(Vertical & Horizontal Alignment)",
+          "생물 교사와 CSP 공동 기획 및 IA 마감일 조율(2주 간격 분리), 수학 교사와 로그/미적분·오차 전파 연계 시기 조율",
+          "TOK 교사와 과학적 지식·모델의 한계 관련 지식 질문(KQ) 공유"
+        ],
+        sampleAnswerKo: "본교는 매주 정기적인 IB 교사 협력 계획 시간을 운영하고 있습니다. 저는 생물 교사와 긴밀히 협의하여 CSP 프로젝트를 공동 설계하고, 이중과학 학생들의 부담을 줄이기 위해 IA 마감 일정을 조율했습니다. 또한 수학(AA) 교사와는 반응 속도론의 미분·로그 계산 시기를 맞추고 있으며, TOK 교사와는 자연과학 영역의 지식 질문을 공유해 학생들이 교과 간 연결성을 체감하도록 돕고 있습니다.",
+        ibKeywords: ["Collaborative Planning", "Horizontal Alignment", "Interdisciplinary", "IB Standards & Practices"]
+      },
+      {
+        id: "chem-8",
+        category: "chemistry",
+        importance: "빈출",
+        questionKo: "IB 공식 워크숍(PD)을 통해 무엇을 배웠으며, 향후 화학 교사로서의 전문성 신장(Professional Development) 및 채점 일관성(Standardization) 확보 계획은 무엇입니까?",
+        questionEn: "What have you learned from your IB Professional Development (PD) workshops, and what are your plans for ongoing PD and internal standardization?",
+        interviewerIntent: "교사가 IB 필수 워크숍(Category 1 등)을 이수하고 실제 수업 설계에 적용했는지, 그리고 향후 지속적인 전문성 개발 의지가 있는지 확인합니다.",
+        keyPoints: [
+          "IB 공식 워크숍(Cat 1/2)을 통해 2025 신가이드의 개념 기반 설계 및 IA 채점 기준(TSM 예시 채점) 체득",
+          "My IB의 TSM(Teacher Support Material) 및 Subject Reports를 주기적으로 분석해 외부평가 출제 경향 파악",
+          "인근 IB 월드스쿨 화학 교사 네트워크 및 도교육청 IB 연구회 교류를 통한 IA 교차 채점(Moderation/Standardization) 추진"
+        ],
+        sampleAnswerKo: "IB 공식 워크숍을 이수하며 2025 신가이드의 '구조와 반응성' 중심 단원 설계법과 실제 IA 샘플(TSM)을 활용한 준거 기반 채점 훈련을 받았습니다. 앞으로도 My IB의 Subject Reports를 매년 분석해 학생들이 취약한 개념을 수업에 반영할 계획입니다. 특히 학교 내 화학 교사가 소수인 경우를 대비해, 인근 IB 월드스쿨 화학 교사들과 네트워크를 구축하여 IA 교차 채점(Standardization)을 진행함으로써 평가의 공정성과 전문성을 지속적으로 높이겠습니다.",
+        ibKeywords: ["Professional Development (PD)", "My IB", "TSM", "Internal Standardization"]
+      },
+      {
+        id: "chem-9",
+        category: "chemistry",
+        importance: "심화",
+        questionKo: "2025 신가이드에서 데이터 북릿(Chemistry Data Booklet)과 공인 계산기 사용이 Paper 1A/1B 모두로 확대되었습니다. 이것이 화학 교수·학습 방식에 어떤 변화를 주었습니까?",
+        questionEn: "With the Chemistry Data Booklet and calculators now permitted in both Paper 1A and 1B in the 2025 syllabus, how does this change your teaching approach?",
+        interviewerIntent: "2025 신가이드의 세부 시험 규정 변화를 정확히 알고 있으며, 암기에서 '데이터 해석과 원리 추론'으로 수업 초점을 전환했는지 확인합니다.",
+        keyPoints: [
+          "주기율표, 결합 엔탈피, 표준전극전위, IR/1H NMR 이동표 등의 단순 암기 부담 경감",
+          "공식 데이터 북릿에서 필요한 정보를 신속·정확하게 찾아 계산하고 원리를 추론하는 고차원적 사고 훈련 집중",
+          "수업 및 모든 형성·총괄평가에서 상시 데이터 북릿과 공인 계산기 활용 습관화"
+        ],
+        sampleAnswerKo: "2025 신가이드부터 Paper 1에서도 데이터 북릿과 계산기가 허용됨에 따라, 저는 학생들에게 수치를 암기시키는 대신 '데이터 북릿을 도구로 삼아 원리를 추론하는 역량'을 집중적으로 길러주고 있습니다. 첫 수업부터 모든 학생에게 공식 데이터 북릿을 배부하여, IR 및 1H NMR 스펙트럼 표나 결합 엔탈피 데이터를 직접 찾아 미지 화합물의 구조를 규명하는 실전 문제 해결 훈련을 일상화하고 있습니다.",
+        ibKeywords: ["Chemistry Data Booklet", "Paper 1A & 1B", "Higher-order Thinking", "Quantitative Analysis"]
+      },
+      {
+        id: "chem-10",
+        category: "chemistry",
+        importance: "심화",
+        questionKo: "학생들이 화학 IA 주제를 정할 때 '너무 단순하거나(교과서 확인 실험)' 반대로 '실현 불가능한(대학 연구실 수준)' 주제를 가져올 때 어떻게 지도하시겠습니까?",
+        questionEn: "How do you guide students when their proposed Chemistry IA topic is either too simplistic (textbook confirmation) or overly ambitious (unfeasible in a high school lab)?",
+        interviewerIntent: "IA 지도의 핵심인 '적절한 범위 설정(Scoping)'과 '개인적 참여/탐구 깊이'를 이끌어내는 교사의 코칭 역량을 확인합니다.",
+        keyPoints: [
+          "단순 확인 실험의 경우: 독립 변인(온도, 농도, 촉매 종류 등)을 확장하거나 실생활 시료(시판 음료, 지역 수질 등)를 적용해 탐구 깊이 제고",
+          "과도한 주제의 경우: 학교 실험실의 측정 장비(비색계, 적정, pH 미터 등)로 정량 측정 가능한 대리 변인(Proxy)으로 재설계 유도",
+          "예비 실험(Pilot Study)을 통해 데이터의 재현성과 변인 통제 가능성을 사전 검증"
+        ],
+        sampleAnswerKo: "너무 단순한 주제는 실생활 맥락이나 추가 변인을 도입해 탐구의 깊이를 높이도록 유도합니다. 예를 들어 단순 중화 적정 대신 '보관 온도에 따른 시판 비타민 C 음료의 산화 속도 변화'처럼 정량적 분석이 가능한 방향으로 발전시킵니다. 반대로 학교 장비로 구현하기 어려운 주제는 예비 실험(Pilot Study)을 거쳐 학교 내 분광광도계나 센서로 정밀 측정이 가능한 범위로 연구 질문을 현실화하도록 코칭합니다.",
+        ibKeywords: ["IA Coaching", "Research Question (RQ)", "Pilot Study", "Feasibility"]
+      },
+      {
+        id: "chem-11",
+        category: "chemistry",
+        importance: "심화",
+        questionKo: "한국의 대학 입시 환경(수능/내신) 속에서 학부모나 학생이 IBDP 화학의 학습 방식이나 평가에 대해 불안감을 표할 때 어떻게 소통하시겠습니까?",
+        questionEn: "In the context of Korea's university admission system, how do you communicate with parents and students who express anxiety about IBDP Chemistry's inquiry-based approach and assessment?",
+        interviewerIntent: "한국 공교육 IB 후보학교 특유의 맥락을 이해하고, 학부모·학생과의 투명한 소통을 통해 IB 교육의 가치를 설득할 수 있는지 확인합니다.",
+        keyPoints: [
+          "IBDP 화학(특히 HL과 IA)은 대학 일반화학·유기화학 기초 및 정량 실험 논문 역량을 직접 증명하는 강력한 학업 무기임을 안내",
+          "인근 KENTECH 및 국내 주요 대학 학생부종합전형·수능 최저 연계 등 진로 확장성 설명",
+          "투명한 평가 기준(Rubric)과 정기적인 학업 성취 피드백 공유로 신뢰 구축"
+        ],
+        sampleAnswerKo: "학부모님과 학생들에게 IBDP 화학은 단순 문제 풀이 요령을 넘어 '왜 이 반응이 자발적으로 일어나는가'를 실험과 데이터로 증명하는 과정임을 강조합니다. 특히 본교 과학중점 실험실에서 완성하는 화학 HL과 3,000단어 규모의 개별 실험 논문(IA)은 의·약학, 반도체, 이차전지, 인근 KENTECH 등 첨단 이공계 진학 시 대학이 가장 높이 평가하는 자기주도적 탐구 역량의 결정체임을 구체적 사례와 함께 안내하여 불안을 신뢰로 바꾸겠습니다.",
+        ibKeywords: ["Stakeholder Communication", "University Readiness", "KENTECH", "Holistic Growth"]
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      policy: "1. 학교 IB 정책",
+      philosophy: "2. IB 철학·ATL/ATT",
+      core: "3. DP 핵심 과정",
+      chemistry: "4. IBDP 화학·운영"
+    };
+
+    const DEFAULT_POLICY_MEMOS = {
+      integrity: "• 실험 노트(Lab Logbook) 원시 데이터(Raw Data) 교사 확인\n• 생성형 AI 활용 시 허용 범위 준수 및 APA 7판 출처 명시\n• IA 초안·최종본 카피킬러(Copykiller) 표절 검증 실시",
+      assessment: "• IB 준거지향평가(1~7점) 및 평가 목표(AO1~AO4) 기반 운영\n• 2025 신가이드 반영: Paper 1(36%), Paper 2(44%), IA(20%)\n• 복수 과학 선택자 부담 완화를 위해 생물 IA(7월 중순)와 화학 IA(7월 말) 2주 간격 분리",
+      inclusion: "• 성적 커트라인 없는 개방형 진입(Open Access) 원칙 준수\n• MolView·ChemSketch 등 3D 모델링 및 단계별 실험 스캐폴딩 제공\n• 특수 교육적 요구 학생 대상 IB 공식 접근성 지원(Access Arrangements) 연계",
+      language: "• 수업·평가 언어: 한국어 (IUPAC 영문 용어 및 공식 데이터 북릿 병기)\n• IB 지시어(Command Terms)별 서술 구조 명시적 지도\n• 과학적·논리적 학술 글쓰기(IA 3,000단어) 단계별 지원"
+    };
+
+    // -------------------------------------------------------------------------
+    // 2. STATE MANAGEMENT & LOCALSTORAGE
+    // -------------------------------------------------------------------------
+    const STORAGE_KEY = "ibdp_chem_auth_prep_v1";
+
+    let appState = {
+      schoolName: "봉황고등학교",
+      interviewDate: "2027-01-14",
+      userProgress: {}, // { [qId]: { status: 'unpracticed'|'review'|'mastered', bookmarked: bool, script: string } }
+      customQuestions: [],
+      policyMemos: { ...DEFAULT_POLICY_MEMOS },
+      expandedCards: {} // runtime only
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            policyMemos: { ...DEFAULT_POLICY_MEMOS, ...(parsed.policyMemos || {}) },
+            expandedCards: {}
+          };
+        }
+      } catch (e) {
+        console.error("Failed to load state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          schoolName: appState.schoolName,
+          interviewDate: appState.interviewDate,
+          userProgress: appState.userProgress,
+          customQuestions: appState.customQuestions,
+          policyMemos: appState.policyMemos
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.error("Failed to save state:", e);
+        showToast("저장 공간이 부족하여 일부 데이터가 저장되지 않았습니다.", "error");
+      }
+    }
+
+    function getAllQuestions() {
+      return [...DEFAULT_QUESTIONS, ...appState.customQuestions];
+    }
+
+    function getProgress(qId) {
+      if (!appState.userProgress[qId]) {
+        appState.userProgress[qId] = { status: "unpracticed", bookmarked: false, script: "" };
+      }
+      return appState.userProgress[qId];
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. UI UTILITIES (TOAST & CUSTOM CONFIRM MODAL)
+    // -------------------------------------------------------------------------
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-700 text-white border-emerald-600",
+        error: "bg-rose-700 text-white border-rose-600"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold flex items-center justify-between gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    let confirmCallback = null;
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-msg").textContent = message;
+      confirmCallback = onConfirm;
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("confirm-cancel-btn").addEventListener("click", () => {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      confirmCallback = null;
+    });
+
+    document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+      const modal = document.getElementById("confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      if (confirmCallback) confirmCallback();
+      confirmCallback = null;
+    });
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. HEADER, SETTINGS & PROGRESS DASHBOARD
+    // -------------------------------------------------------------------------
+    function updateHeaderAndDashboard() {
+      document.getElementById("display-school-name").textContent = appState.schoolName || "봉황고등학교";
+
+      // D-Day Calculation
+      const ddayEl = document.getElementById("header-dday-badge");
+      if (appState.interviewDate) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(appState.interviewDate + "T00:00:00");
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        if (diffDays > 0) ddayEl.textContent = `인증 방문 D-${diffDays}`;
+        else if (diffDays === 0) ddayEl.textContent = `인증 방문 D-Day!`;
+        else ddayEl.textContent = `인증 방문 D+${Math.abs(diffDays)}`;
+      } else {
+        ddayEl.textContent = "D-Day 설정";
+      }
+
+      // Stats Calculation
+      const all = getAllQuestions();
+      const total = all.length;
+      let mastered = 0, review = 0, bookmarked = 0, scripted = 0;
+
+      all.forEach(q => {
+        const p = getProgress(q.id);
+        if (p.status === "mastered") mastered++;
+        else if (p.status === "review") review++;
+        if (p.bookmarked) bookmarked++;
+        if (p.script && p.script.trim().length > 0) scripted++;
+      });
+
+      const practiced = mastered + review;
+      const percent = total > 0 ? Math.round((practiced / total) * 100) : 0;
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-mastered").textContent = mastered;
+      document.getElementById("stat-review").textContent = review;
+      document.getElementById("stat-bookmarked").textContent = bookmarked;
+      document.getElementById("stat-scripted").textContent = scripted;
+      document.getElementById("progress-percent").textContent = `${percent}%`;
+
+      document.getElementById("bar-mastered").style.width = total > 0 ? `${(mastered / total) * 100}%` : "0%";
+      document.getElementById("bar-review").style.width = total > 0 ? `${(review / total) * 100}%` : "0%";
+    }
+
+    function openSettingsModal() {
+      document.getElementById("input-school-name").value = appState.schoolName || "";
+      document.getElementById("input-interview-date").value = appState.interviewDate || "";
+      const modal = document.getElementById("settings-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById("settings-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveSettings() {
+      appState.schoolName = document.getElementById("input-school-name").value.trim() || "봉황고등학교";
+      appState.interviewDate = document.getElementById("input-interview-date").value;
+      saveState();
+      updateHeaderAndDashboard();
+      closeSettingsModal();
+      showToast("학교 정보와 인터뷰 일정이 저장되었습니다.", "success");
+    }
+
+    // Export / Import JSON
+    function exportData() {
+      const dataStr = JSON.stringify({
+        schoolName: appState.schoolName,
+        interviewDate: appState.interviewDate,
+        userProgress: appState.userProgress,
+        customQuestions: appState.customQuestions,
+        policyMemos: appState.policyMemos,
+        exportedAt: new Date().toISOString()
+      }, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `IBDP_Chem_Interview_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("백업 파일(JSON)이 다운로드되었습니다.", "success");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid format");
+          appState.schoolName = parsed.schoolName || appState.schoolName;
+          appState.interviewDate = parsed.interviewDate || appState.interviewDate;
+          appState.userProgress = parsed.userProgress || {};
+          appState.customQuestions = Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [];
+          appState.policyMemos = { ...DEFAULT_POLICY_MEMOS, ...(parsed.policyMemos || {}) };
+          saveState();
+          initPolicyMemoInputs();
+          updateHeaderAndDashboard();
+          renderStudyList();
+          renderCustomQuestionsList();
+          showToast("백업 데이터를 성공적으로 불러왔습니다!", "success");
+        } catch (err) {
+          showToast("올바른 JSON 백업 파일이 아닙니다.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. TAB NAVIGATION
+    // -------------------------------------------------------------------------
+    function switchTab(tabName) {
+      ["study", "mock", "custom"].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove("hidden");
+          btn.classList.add("tab-active");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("tab-active");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+      if (tabName === "study") renderStudyList();
+      if (tabName === "custom") renderCustomQuestionsList();
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. TAB 1: STUDY & SCRIPT BUILDER
+    // -------------------------------------------------------------------------
+    function getImportanceBadgeClass(imp) {
+      if (imp === "필수") return "bg-rose-100 text-rose-800 border border-rose-200";
+      if (imp === "빈출") return "bg-amber-100 text-amber-800 border border-amber-200";
+      return "bg-indigo-100 text-indigo-800 border border-indigo-200";
+    }
+
+    function renderStudyList() {
+      const search = document.getElementById("filter-search").value.trim().toLowerCase();
+      const cat = document.getElementById("filter-category").value;
+      const imp = document.getElementById("filter-importance").value;
+      const statusFilter = document.getElementById("filter-status").value;
+      const showEn = document.getElementById("toggle-english").checked;
+      const showSample = document.getElementById("toggle-sample").checked;
+
+      const filtered = getAllQuestions().filter(q => {
+        const p = getProgress(q.id);
+        if (cat !== "all" && q.category !== cat) return false;
+        if (imp !== "all" && q.importance !== imp) return false;
+        if (statusFilter === "bookmarked" && !p.bookmarked) return false;
+        if (statusFilter === "unpracticed" && p.status !== "unpracticed") return false;
+        if (statusFilter === "review" && p.status !== "review") return false;
+        if (statusFilter === "mastered" && p.status !== "mastered") return false;
+
+        if (search) {
+          const haystack = [
+            q.questionKo,
+            q.questionEn,
+            q.sampleAnswerKo,
+            p.script,
+            ...(q.ibKeywords || []),
+            ...(q.keyPoints || [])
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("filtered-count").textContent = filtered.length;
+      const container = document.getElementById("study-question-list");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <p class="text-slate-500 font-semibold">조건에 맞는 예상 질문이 없습니다.</p>
+            <p class="text-xs text-slate-400 mt-1">검색어나 필터 조건을 변경해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, idx) => {
+        const p = getProgress(q.id);
+        const isExpanded = !!appState.expandedCards[q.id];
+        const statusBorder = p.status === "mastered" ? "border-l-4 border-l-emerald-500" :
+                             p.status === "review" ? "border-l-4 border-l-amber-400" : "border-l-4 border-l-slate-300";
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition hover:shadow-md ${statusBorder}">
+            <!-- Card Header (Clickable to expand) -->
+            <div class="p-4 sm:p-5 cursor-pointer select-none" onclick="toggleCard('${q.id}')">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getImportanceBadgeClass(q.importance)}">${escapeHtml(q.importance)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${CATEGORY_LABELS[q.category] || q.category}</span>
+                  ${q.isCustom ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-chem-100 text-chem-700">사용자 추가</span>` : ""}
+                  ${p.script && p.script.trim() ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-700">스크립트 작성됨</span>` : ""}
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
+                  <button onclick="setQuestionStatus('${q.id}', 'mastered')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${p.status === 'mastered' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'}" title="자신 있음">
+                    자신 있음
+                  </button>
+                  <button onclick="setQuestionStatus('${q.id}', 'review')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${p.status === 'review' ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-600 hover:bg-amber-50 hover:text-amber-700'}" title="보완 필요">
+                    보완 필요
+                  </button>
+                  <button onclick="toggleBookmark('${q.id}')" class="p-1.5 rounded-lg transition ${p.bookmarked ? 'text-rose-500 bg-rose-50' : 'text-slate-400 hover:bg-slate-100'}" title="북마크">
+                    <i data-lucide="bookmark" class="w-4 h-4 ${p.bookmarked ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start justify-between gap-4">
+                <div class="space-y-1.5">
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                    <span class="text-ib-800 mr-1">Q${idx + 1}.</span> ${escapeHtml(q.questionKo)}
+                  </h3>
+                  ${showEn && q.questionEn ? `<p class="text-xs sm:text-sm text-slate-500 italic">${escapeHtml(q.questionEn)}</p>` : ""}
+                </div>
+                <div class="p-1.5 rounded-lg bg-slate-50 text-slate-500 shrink-0 mt-1">
+                  <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-5 h-5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Expanded Detail Body -->
+            <div class="${isExpanded ? 'block' : 'hidden'} px-4 sm:px-5 pb-5 pt-2 border-t border-slate-100 bg-slate-50/50 space-y-4">
+              <!-- Interviewer Intent & Key Points -->
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                ${q.interviewerIntent ? `
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <div class="text-xs font-bold text-ib-800 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="target" class="w-4 h-4"></i> 면접관의 의도 (Interviewer Intent)
+                  </div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(q.interviewerIntent)}</p>
+                </div>` : ""}
+                <div class="bg-white p-4 rounded-xl border border-slate-200 ${!q.interviewerIntent ? 'lg:col-span-2' : ''}">
+                  <div class="text-xs font-bold text-chem-700 flex items-center gap-1.5 mb-1.5">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i> 핵심 답변 포인트 (Key Points)
+                  </div>
+                  <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 leading-relaxed">
+                    ${(q.keyPoints || []).map(kp => `<li>${escapeHtml(kp)}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- IB Keywords -->
+              ${q.ibKeywords && q.ibKeywords.length ? `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-500 mr-1">핵심 IB 용어:</span>
+                ${q.ibKeywords.map(kw => `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ib-50 text-ib-800 border border-ib-100">#${escapeHtml(kw)}</span>`).join("")}
+              </div>` : ""}
+
+              <!-- Sample Answer -->
+              ${showSample && q.sampleAnswerKo ? `
+              <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+                <div class="text-xs font-bold text-ib-900 flex items-center gap-1.5 mb-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-ib-600"></i> 모범 답변 예시 (Sample Answer)
+                </div>
+                <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(q.sampleAnswerKo)}</p>
+              </div>` : ""}
+
+              <!-- My School Script Textarea -->
+              <div class="bg-white p-4 rounded-xl border border-chem-200 shadow-sm">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-chem-700 flex items-center gap-1.5">
+                    <i data-lucide="pen-line" class="w-4 h-4"></i> 나만의 우리 학교 맞춤 답변 (My School Script)
+                  </label>
+                  <span id="saved-badge-${q.id}" class="text-xs font-semibold text-emerald-600 opacity-0 transition">자동 저장됨 ✓</span>
+                </div>
+                <textarea
+                  rows="4"
+                  oninput="updateScript('${q.id}', this.value)"
+                  placeholder="우리 학교의 실제 상황, 실험실 인프라, 본인의 지도 계획을 녹여 나만의 구술 스크립트를 작성해 보세요..."
+                  class="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-800 focus:ring-2 focus:ring-chem-500 focus:border-chem-500 outline-none leading-relaxed"
+                >${escapeHtml(p.script || "")}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function toggleCard(qId) {
+      appState.expandedCards[qId] = !appState.expandedCards[qId];
+      renderStudyList();
+    }
+
+    function expandAllCards(expand) {
+      getAllQuestions().forEach(q => {
+        appState.expandedCards[q.id] = expand;
+      });
+      renderStudyList();
+    }
+
+    function setQuestionStatus(qId, newStatus) {
+      const p = getProgress(qId);
+      p.status = (p.status === newStatus) ? "unpracticed" : newStatus;
+      saveState();
+      updateHeaderAndDashboard();
+      renderStudyList();
+    }
+
+    function toggleBookmark(qId) {
+      const p = getProgress(qId);
+      p.bookmarked = !p.bookmarked;
+      saveState();
+      updateHeaderAndDashboard();
+      renderStudyList();
+    }
+
+    let scriptSaveTimeout = null;
+    function updateScript(qId, value) {
+      const p = getProgress(qId);
+      p.script = value;
+      clearTimeout(scriptSaveTimeout);
+      scriptSaveTimeout = setTimeout(() => {
+        saveState();
+        updateHeaderAndDashboard();
+        const badge = document.getElementById(`saved-badge-${qId}`);
+        if (badge) {
+          badge.style.opacity = "1";
+          setTimeout(() => { badge.style.opacity = "0"; }, 1500);
+        }
+      }, 300);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TAB 2: MOCK INTERVIEW SIMULATOR (TIMER + AUDIO RECORDER)
+    // -------------------------------------------------------------------------
+    let mockQueue = [];
+    let mockIndex = 0;
+    let mockTimerSeconds = 120;
+    let mockRemaining = 120;
+    let mockTimerInterval = null;
+    let mockTimerRunning = false;
+    let mockSessionStats = { mastered: 0, review: 0 };
+
+    // Audio Recorder state
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let currentAudioUrl = null;
+
+    function startMockInterview() {
+      const cat = document.getElementById("mock-category").value;
+      const countVal = document.getElementById("mock-count").value;
+      const shuffle = document.getElementById("mock-shuffle").checked;
+      mockTimerSeconds = parseInt(document.getElementById("mock-timer-setting").value, 10);
+
+      let pool = getAllQuestions().filter(q => {
+        const p = getProgress(q.id);
+        if (cat === "all") return true;
+        if (cat === "review") return p.status === "review";
+        if (cat === "bookmarked") return p.bookmarked;
+        return q.category === cat;
+      });
+
+      if (pool.length === 0) {
+        showToast("선택한 조건에 해당하는 질문이 없습니다. 범위를 변경해 주세요.", "error");
+        return;
+      }
+
+      if (shuffle) {
+        pool = pool.sort(() => Math.random() - 0.5);
+      }
+      if (countVal !== "all") {
+        pool = pool.slice(0, parseInt(countVal, 10));
+      }
+
+      mockQueue = pool;
+      mockIndex = 0;
+      mockSessionStats = { mastered: 0, review: 0 };
+
+      document.getElementById("mock-setup-panel").classList.add("hidden");
+      document.getElementById("mock-summary-panel").classList.add("hidden");
+      document.getElementById("mock-stage-panel").classList.remove("hidden");
+
+      loadMockQuestion();
+    }
+
+    function loadMockQuestion() {
+      stopRecordingIfActive();
+      clearAudioPlayback();
+
+      const q = mockQueue[mockIndex];
+      const p = getProgress(q.id);
+
+      document.getElementById("mock-progress-badge").textContent = `${mockIndex + 1} / ${mockQueue.length}`;
+      document.getElementById("mock-cat-badge").textContent = CATEGORY_LABELS[q.category] || q.category;
+
+      const impEl = document.getElementById("mock-imp-badge");
+      impEl.textContent = q.importance;
+      impEl.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${getImportanceBadgeClass(q.importance)}`;
+
+      const bmBtn = document.getElementById("mock-bookmark-btn");
+      bmBtn.className = `p-2 rounded-xl transition ${p.bookmarked ? "text-rose-500 bg-rose-50" : "text-slate-400 hover:bg-slate-100"}`;
+
+      document.getElementById("mock-q-ko").textContent = q.questionKo;
+      document.getElementById("mock-q-en").textContent = q.questionEn || "";
+      document.getElementById("mock-intent").textContent = q.interviewerIntent || "핵심 포인트를 중심으로 학교 맥락에 맞게 답변해 보세요.";
+      document.getElementById("mock-keypoints").innerHTML = (q.keyPoints || []).map(kp => `<li>${escapeHtml(kp)}</li>`).join("");
+      document.getElementById("mock-my-script").textContent = (p.script && p.script.trim()) ? p.script : "아직 작성된 나만의 스크립트가 없습니다. 학습 탭에서 작성해 보세요.";
+      document.getElementById("mock-sample-answer").textContent = q.sampleAnswerKo || "모범 답변이 등록되지 않은 사용자 질문입니다.";
+
+      // Close drawers
+      document.getElementById("mock-drawer-hint").classList.add("hidden");
+      document.getElementById("mock-drawer-script").classList.add("hidden");
+
+      // Setup Timer
+      const timerBox = document.getElementById("mock-timer-box");
+      if (mockTimerSeconds > 0) {
+        timerBox.classList.remove("hidden");
+        resetTimer(true);
+      } else {
+        timerBox.classList.add("hidden");
+        stopTimer();
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleMockDrawer(type) {
+      const el = document.getElementById(`mock-drawer-${type}`);
+      el.classList.toggle("hidden");
+    }
+
+    function toggleMockBookmark() {
+      const q = mockQueue[mockIndex];
+      const p = getProgress(q.id);
+      p.bookmarked = !p.bookmarked;
+      saveState();
+      updateHeaderAndDashboard();
+      const bmBtn = document.getElementById("mock-bookmark-btn");
+      bmBtn.className = `p-2 rounded-xl transition ${p.bookmarked ? "text-rose-500 bg-rose-50" : "text-slate-400 hover:bg-slate-100"}`;
+    }
+
+    // Timer Functions
+    function updateTimerDisplay() {
+      const m = String(Math.floor(mockRemaining / 60)).padStart(2, "0");
+      const s = String(mockRemaining % 60).padStart(2, "0");
+      const el = document.getElementById("mock-timer-display");
+      el.textContent = `${m}:${s}`;
+      el.className = `font-mono font-bold text-sm w-12 text-center ${mockRemaining <= 15 && mockRemaining > 0 ? "text-rose-600" : "text-slate-900"}`;
+    }
+
+    function startTimer() {
+      if (mockTimerSeconds <= 0) return;
+      stopTimer();
+      mockTimerRunning = true;
+      mockTimerInterval = setInterval(() => {
+        if (mockRemaining > 0) {
+          mockRemaining--;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          showToast("제한 시간이 종료되었습니다!", "info");
+        }
+      }, 1000);
+      document.getElementById("mock-timer-toggle-btn").innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i>`;
+      lucide.createIcons();
+    }
+
+    function stopTimer() {
+      if (mockTimerInterval) clearInterval(mockTimerInterval);
+      mockTimerInterval = null;
+      mockTimerRunning = false;
+      const btn = document.getElementById("mock-timer-toggle-btn");
+      if (btn) {
+        btn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    function toggleTimer() {
+      if (mockTimerRunning) stopTimer();
+      else startTimer();
+    }
+
+    function resetTimer(autoStart = false) {
+      mockRemaining = mockTimerSeconds;
+      updateTimerDisplay();
+      if (autoStart) startTimer();
+      else stopTimer();
+    }
+
+    // Audio Recorder Functions
+    async function toggleRecording() {
+      if (isRecording) {
+        stopRecordingIfActive();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("이 브라우저에서는 마이크 녹음을 지원하지 않습니다.", "error");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          clearAudioPlayback();
+          currentAudioUrl = URL.createObjectURL(blob);
+          const audioEl = document.getElementById("mock-audio-playback");
+          audioEl.src = currentAudioUrl;
+          audioEl.classList.remove("hidden");
+          stream.getTracks().forEach(track => track.stop());
+        };
+        mediaRecorder.start();
+        isRecording = true;
+        document.getElementById("record-dot").classList.add("pulse-ring");
+        document.getElementById("record-label").textContent = "녹음 중지";
+        document.getElementById("record-status-text").textContent = "녹음 중입니다... 실전처럼 답변해 보세요.";
+      } catch (err) {
+        showToast("마이크 권한이 거부되었거나 장치를 찾을 수 없습니다.", "error");
+      }
+    }
+
+    function stopRecordingIfActive() {
+      if (isRecording && mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      isRecording = false;
+      const dot = document.getElementById("record-dot");
+      if (dot) dot.classList.remove("pulse-ring");
+      const label = document.getElementById("record-label");
+      if (label) label.textContent = "음성 답변 녹음 시작";
+      const status = document.getElementById("record-status-text");
+      if (status) status.textContent = "녹음이 완료되면 우측 플레이어로 바로 들어볼 수 있습니다.";
+    }
+
+    function clearAudioPlayback() {
+      const audioEl = document.getElementById("mock-audio-playback");
+      if (audioEl) {
+        audioEl.pause();
+        audioEl.src = "";
+        audioEl.classList.add("hidden");
+      }
+      if (currentAudioUrl) {
+        URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = null;
+      }
+    }
+
+    function evaluateAndNext(status) {
+      const q = mockQueue[mockIndex];
+      const p = getProgress(q.id);
+      p.status = status;
+      if (status === "mastered") mockSessionStats.mastered++;
+      else mockSessionStats.review++;
+      saveState();
+      updateHeaderAndDashboard();
+
+      if (mockIndex < mockQueue.length - 1) {
+        mockIndex++;
+        loadMockQuestion();
+      } else {
+        finishMockInterview();
+      }
+    }
+
+    function prevMockQuestion() {
+      if (mockIndex > 0) {
+        mockIndex--;
+        loadMockQuestion();
+      }
+    }
+
+    function finishMockInterview() {
+      stopTimer();
+      stopRecordingIfActive();
+      document.getElementById("mock-stage-panel").classList.add("hidden");
+      document.getElementById("mock-summary-panel").classList.remove("hidden");
+      document.getElementById("mock-summary-text").textContent =
+        `총 ${mockQueue.length}문항 연습 완료 · 자신 있음 ${mockSessionStats.mastered}개 / 보완 필요 ${mockSessionStats.review}개`;
+    }
+
+    function exitMockInterview() {
+      stopTimer();
+      stopRecordingIfActive();
+      clearAudioPlayback();
+      document.getElementById("mock-stage-panel").classList.add("hidden");
+      document.getElementById("mock-summary-panel").classList.add("hidden");
+      document.getElementById("mock-setup-panel").classList.remove("hidden");
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. TAB 3: CUSTOM QUESTIONS & SCHOOL POLICY MEMO
+    // -------------------------------------------------------------------------
+    function initPolicyMemoInputs() {
+      document.getElementById("memo-integrity").value = appState.policyMemos.integrity || "";
+      document.getElementById("memo-assessment").value = appState.policyMemos.assessment || "";
+      document.getElementById("memo-inclusion").value = appState.policyMemos.inclusion || "";
+      document.getElementById("memo-language").value = appState.policyMemos.language || "";
+    }
+
+    let memoTimeout = null;
+    function savePolicyMemos() {
+      appState.policyMemos.integrity = document.getElementById("memo-integrity").value;
+      appState.policyMemos.assessment = document.getElementById("memo-assessment").value;
+      appState.policyMemos.inclusion = document.getElementById("memo-inclusion").value;
+      appState.policyMemos.language = document.getElementById("memo-language").value;
+      clearTimeout(memoTimeout);
+      memoTimeout = setTimeout(() => {
+        saveState();
+        const ind = document.getElementById("policy-save-indicator");
+        ind.classList.remove("hidden");
+        setTimeout(() => ind.classList.add("hidden"), 1500);
+      }, 300);
+    }
+
+    function addCustomQuestion(event) {
+      event.preventDefault();
+      const category = document.getElementById("cq-category").value;
+      const importance = document.getElementById("cq-importance").value;
+      const questionKo = document.getElementById("cq-q-ko").value.trim();
+      const questionEn = document.getElementById("cq-q-en").value.trim();
+      const kpRaw = document.getElementById("cq-keypoints").value.trim();
+      const myAnswer = document.getElementById("cq-answer").value.trim();
+
+      if (!questionKo) return;
+
+      const id = "custom-" + Date.now();
+      const newQ = {
+        id,
+        category,
+        importance,
+        questionKo,
+        questionEn,
+        interviewerIntent: "사용자가 직접 추가한 학교 맞춤형 예상 질문입니다.",
+        keyPoints: kpRaw ? kpRaw.split(",").map(s => s.trim()).filter(Boolean) : ["학교의 실제 운영 계획과 근거를 구체적으로 제시"],
+        sampleAnswerKo: "",
+        ibKeywords: ["Custom Question"],
+        isCustom: true
+      };
+
+      appState.customQuestions.unshift(newQ);
+      if (myAnswer) {
+        appState.userProgress[id] = { status: "unpracticed", bookmarked: false, script: myAnswer };
+      }
+      saveState();
+      updateHeaderAndDashboard();
+      renderCustomQuestionsList();
+      document.getElementById("custom-question-form").reset();
+      showToast("새 예상 질문이 추가되었습니다!", "success");
+    }
+
+    function deleteCustomQuestion(id) {
+      showConfirmModal(
+        "질문 삭제",
+        "이 사용자 추가 질문을 삭제하시겠습니까? 작성한 스크립트도 함께 삭제됩니다.",
+        () => {
+          appState.customQuestions = appState.customQuestions.filter(q => q.id !== id);
+          delete appState.userProgress[id];
+          saveState();
+          updateHeaderAndDashboard();
+          renderCustomQuestionsList();
+          showToast("질문이 삭제되었습니다.", "info");
+        }
+      );
+    }
+
+    function renderCustomQuestionsList() {
+      const list = appState.customQuestions;
+      document.getElementById("custom-q-count").textContent = list.length;
+      const container = document.getElementById("custom-questions-list");
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">아직 추가된 사용자 질문이 없습니다. 위 양식에서 우리 학교만의 예상 질문을 추가해 보세요.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${getImportanceBadgeClass(q.importance)}">${escapeHtml(q.importance)}</span>
+              <span class="text-xs font-semibold text-slate-500">${CATEGORY_LABELS[q.category] || q.category}</span>
+            </div>
+            <p class="text-sm font-bold text-slate-900">${escapeHtml(q.questionKo)}</p>
+            ${q.questionEn ? `<p class="text-xs text-slate-500 italic mt-0.5">${escapeHtml(q.questionEn)}</p>` : ""}
+          </div>
+          <button onclick="deleteCustomQuestion('${q.id}')" class="p-2 rounded-lg text-rose-500 hover:bg-rose-100 transition shrink-0" title="삭제">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INITIALIZATION
+    // -------------------------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      initPolicyMemoInputs();
+      updateHeaderAndDashboard();
+      renderStudyList();
+      renderCustomQuestionsList();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
